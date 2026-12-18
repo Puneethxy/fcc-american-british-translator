@@ -38,7 +38,7 @@ app.use(function(req, res, next) {
 const portNum = process.env.PORT || 3000;
 
 // Start our server and tests!
-app.listen(portNum, () => {
+if (require.main === module) app.listen(portNum, () => {
   console.log(`Listening on port ${portNum}`);
   if (process.env.NODE_ENV==='test') {
     console.log('Running Tests...');
